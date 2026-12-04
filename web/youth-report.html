@@ -125,26 +125,34 @@ footer{padding:22px 0 40px;color:var(--faint);font-size:11.5px;border-top:1px so
 @media (max-width:620px){ .sumrow{grid-template-columns:repeat(2,1fr)} .qs{grid-template-columns:1fr 1fr} .bar2{grid-template-columns:92px 1fr 88px} }
 
 @media print{
-  @page{margin:11mm}
+  @page{margin:12mm}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .bar,.imp{display:none!important}
-  body{background:#fff;font-size:11.5px;line-height:1.5}
+  body{background:#fff;color:#111;font-size:11px;line-height:1.45}
   .wrap{max-width:none;padding:0}
-  .top{margin:0 0 6px}
-  .top .wrap{padding:13px 15px}
-  .top h1{font-size:20px}
-  section{padding:11px 0;break-inside:avoid}
-  .h2{font-size:15px}
+  /* 단순·깔끔한 제목(흰 바탕·검은 글씨) */
+  .top{background:#fff!important;color:#111!important;margin:0;border-bottom:1.5px solid #222}
+  .top .wrap{padding:0 0 7px}
+  .top .eye{color:#666;font-size:10px;opacity:1}
+  .top h1{font-size:15px;color:#111;margin:3px 0 4px;line-height:1.25}
+  .top .who{color:#444;font-size:10.5px}
+  .pdate{color:#444;font-weight:700;opacity:1;margin-top:5px}
+  section{padding:9px 0;break-inside:avoid}
+  .h2{font-size:14px}
   h2,.h2{break-after:avoid}
-  .ath{margin-top:9px;padding:12px;box-shadow:none;break-inside:avoid}
-  .qbox,.snum{break-inside:avoid}
+  .note{margin:8px 0;font-size:10.5px}
+  .sumrow{gap:7px}
+  .snum{padding:9px 6px;break-inside:avoid}
+  .snum b{font-size:19px}
+  .flag{margin:9px 0;padding:9px 11px;font-size:11px}
+  .ath{margin-top:8px;padding:11px;box-shadow:none;break-inside:avoid}
+  .ath.pgbrk{break-before:page}
+  .qbox{break-inside:avoid}
   .say .row:has(.ed:empty){display:none}
-  .chartbox{margin:4px 0 8px}
-  .chartbox svg{max-width:440px}
-  .note{margin:9px 0}
-  .pred{padding-top:9px}
-  footer{padding:10px 0}
-  .pdate{font-weight:700;opacity:1}
+  .chartbox{margin:3px 0 7px}
+  .chartbox svg{max-width:420px}
+  .pred{padding-top:8px}
+  footer{padding:9px 0;font-size:10px}
 }
 </style>
 </head>
@@ -347,7 +355,7 @@ function athHtml(r,i){
   var secTxt=r.sec?(' · '+(r.sec.dk==='pistol_50'?'50m':'25m')+' '+r.sec.best):'';
   var tcap=tr('trainN')+' '+r.trainN+tr('sess')+' · '+tr('finals')+' '+r.fins+tr('times')+secTxt;
   var h='';
-  h+='<div class="ath"><div class="ah"><span class="no">'+(i+1)+'</span><h3>'+esc(r.cfg.name)+'</h3><span class="info">'+esc(info)+'</span><span class="meds">'+medHtml(r.med)+'</span></div>';
+  h+='<div class="ath'+(i%2===1?' pgbrk':'')+'"><div class="ah"><span class="no">'+(i+1)+'</span><h3>'+esc(r.cfg.name)+'</h3><span class="info">'+esc(info)+'</span><span class="meds">'+medHtml(r.med)+'</span></div>';
   h+='<div class="stats">'
     +'<div class="stat"><b>'+(r.best||'—')+'</b><span>'+tr('best')+'</span></div>'
     +'<div class="stat"><b>'+(r.cavg||'—')+'</b><span>'+tr('cavg')+'</span></div>'
