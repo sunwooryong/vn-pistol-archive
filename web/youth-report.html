@@ -172,15 +172,11 @@ footer{padding:22px 0 40px;color:var(--faint);font-size:11.5px;border-top:1px so
 </div></div>
 
 <div class="wrap">
-  <details class="imp"><summary id="impSum">심리 평가 불러오기 / 저장 (이 기기에만 저장)</summary>
-    <p style="font-size:12px;color:var(--muted);margin:8px 0" id="impHelp"></p>
-    <textarea id="impBox" placeholder='{"Ngô Đại Phát":{"ko":{"s":"...","w":"...","d":"..."},"vi":{...}}, ...}'></textarea>
-    <div class="r"><button class="btn" onclick="importPsy()" id="impBtn">불러오기</button><button class="btn" onclick="clearPsy()" id="clrBtn">지우기</button><span class="msg" id="impMsg"></span></div>
-  </details>
-
   <div id="content"><div class="loading">불러오는 중… / Đang tải…</div></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js?v=110"></script>
 <script src="predict.js?v=118"></script>
 <script>
 /* ===== bilingual labels ===== */
@@ -238,9 +234,19 @@ var ATH=[
   {name:'Phan Nguyễn Ngọc Ánh',birth:2010,disc:'10m',prov:{ko:'동나이',vi:'Đồng Nai'}}
 ];
 
-var PSY={}; // {name:{ko:{s,w,d},vi:{...}}}  — loaded from localStorage only
-var KEY='youth-psy-v1';
-try{PSY=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){PSY={};}
+// 강점/과제/방향 — Supabase(youth_eval, 코치 전용 RLS)에서만 조회. 공개 소스엔 없음.
+var PSY={}; // {name:{ko:{s,w,d},vi:{...}}}
+var PSY_STATE='none'; // none | loaded | denied
+async function loadPsy(){
+  try{
+    if(!window.supabase||!window.APP_CONFIG)return;
+    var sb=window.supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseKey);
+    var res=await sb.from('youth_eval').select('name,ko,vi');
+    if(res.error||!res.data)return;
+    res.data.forEach(function(r){PSY[r.name]={ko:r.ko||{},vi:r.vi||{}};});
+    if(res.data.length)PSY_STATE='loaded';
+  }catch(e){}
+}
 
 var DATA=null; // computed per athlete
 
@@ -363,10 +369,14 @@ function athHtml(r,i){
     +'<div class="stat diff"><b>'+(r.gap!=null?(r.gap>0?'+':'')+r.gap:'—')+'</b><span>'+tr('diff')+'</span></div></div>';
   h+='<div class="tcap">'+esc(tcap)+'</div>';
   h+='<div class="chartbox">'+chartSVG(r)+'</div>';
-  h+='<div class="say">'
-    +'<div class="row up"><span class="k">'+tr('rStr')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="s" data-ph="'+tr('phS')+'">'+esc(psyVal(r.cfg.name,'s'))+'</span></div>'
-    +'<div class="row down"><span class="k">'+tr('rWeak')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="w" data-ph="'+tr('phW')+'">'+esc(psyVal(r.cfg.name,'w'))+'</span></div>'
-    +'<div class="row dir"><span class="k">'+tr('rDir')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="d" data-ph="'+tr('phD')+'">'+esc(psyVal(r.cfg.name,'d'))+'</span></div></div>';
+  var ps=(PSY[r.cfg.name]&&PSY[r.cfg.name][L])?PSY[r.cfg.name][L]:null;
+  if(ps&&(ps.s||ps.w||ps.d)){
+    h+='<div class="say">'
+      +(ps.s?'<div class="row up"><span class="k">'+tr('rStr')+'</span><span class="ed">'+esc(ps.s)+'</span></div>':'')
+      +(ps.w?'<div class="row down"><span class="k">'+tr('rWeak')+'</span><span class="ed">'+esc(ps.w)+'</span></div>':'')
+      +(ps.d?'<div class="row dir"><span class="k">'+tr('rDir')+'</span><span class="ed">'+esc(ps.d)+'</span></div>':'')
+      +'</div>';
+  }
   h+='<div class="pred"><div class="pl">'+tr('predL')+'</div><div class="pgrid">'
     +'<div class="pc"><div class="pk">'+tr('pQ')+'</div><div class="pv">'+r.pq+'</div></div>'
     +'<div class="pc"><div class="pk">'+tr('pR')+'</div><div class="pv">'+tr('jr')+' '+jrR+' <small>· '+tr('sr')+' '+srR+'</small></div></div>'
@@ -386,10 +396,6 @@ function render(){
   document.getElementById('hEye').textContent=tr('hEye');
   document.getElementById('hTitle').textContent=tr('hTitle');
   document.getElementById('hWho').innerHTML=tr('who').map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
-  document.getElementById('impSum').textContent=tr('impSum');
-  document.getElementById('impHelp').textContent=tr('impHelp');
-  document.getElementById('impBtn').textContent=tr('impBtn');
-  document.getElementById('clrBtn').textContent=tr('clrBtn');
   if(DATA&&DATA.meta)document.getElementById('dateChip').textContent=tr('dateChip')+' '+DATA.meta.generated_at;
   setPdate();
   if(!DATA){return;}
@@ -422,14 +428,6 @@ function render(){
   c+='</div></section>';
   c+='<footer>'+tr('foot')+'</footer>';
   document.getElementById('content').innerHTML=c;
-  // bind editable psych save
-  document.querySelectorAll('.ed[contenteditable]').forEach(function(el){
-    el.addEventListener('blur',function(){
-      var n=el.getAttribute('data-n'),f=el.getAttribute('data-f');
-      PSY[n]=PSY[n]||{};PSY[n][L]=PSY[n][L]||{};PSY[n][L][f]=el.textContent.trim();
-      try{localStorage.setItem(KEY,JSON.stringify(PSY));}catch(e){}
-    });
-  });
 }
 
 function setPdate(){
@@ -441,22 +439,6 @@ function setPdate(){
 }
 window.addEventListener('beforeprint',setPdate);
 function setLang(l){L=l;render();}
-function importPsy(){
-  var box=document.getElementById('impBox'),msg=document.getElementById('impMsg');
-  var txt=(box.value||'').trim();
-  if(!txt){msg.style.color='var(--down)';msg.textContent=(L==='ko'?'JSON을 먼저 붙여넣으세요':'Hãy dán JSON trước');return;}
-  // 스마트 따옴표·특수문자 보정
-  txt=txt.replace(/[“”„‟«»]/g,'"').replace(/[‘’‚‛]/g,"'").replace(/ /g,' ');
-  try{
-    var o=JSON.parse(txt);
-    PSY=o;localStorage.setItem(KEY,JSON.stringify(PSY));
-    msg.style.color='var(--up)';msg.textContent=tr('impOk')+' ✓';
-    box.value='';render();
-  }catch(e){
-    msg.style.color='var(--down)';msg.textContent=tr('impErr')+': '+e.message;
-  }
-}
-function clearPsy(){PSY={};try{localStorage.removeItem(KEY);}catch(e){}document.getElementById('impMsg').textContent='';render();}
 
 (async function(){
   try{
@@ -466,6 +448,7 @@ function clearPsy(){PSY={};try{localStorage.removeItem(KEY);}catch(e){}document.
     document.getElementById('content').innerHTML='<div class="loading">데이터 로드 실패 / Lỗi tải dữ liệu<br><small>'+esc(e.message)+'</small></div>';
     return;
   }
+  await loadPsy();   // 코치 로그인 시 심리 평가 자동 채움(Supabase, 비공개)
   render();
 })();
 </script>
