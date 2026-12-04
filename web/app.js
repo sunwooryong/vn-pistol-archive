@@ -329,7 +329,7 @@ async function renderMyAthletesComps(box, year) {
     };
   });
   const rb = $('#coach-report-btn'); if (rb) rb.onclick = () => openCoachReport(year);
-  const eb = $('#team-eval-btn'); if (eb) eb.onclick = () => openReport(cards.map(c => c.a), 'all');
+  const eb = $('#team-eval-btn'); if (eb) eb.onclick = () => openReport(cards.map(c => ({ ...c.a, _group: c.group })), 'all');
   const tb = $('#team-ov-btn'); const tov = $('#team-overview');
   if (tb && tov) tb.onclick = async () => {
     if (!tov.hidden) { tov.hidden = true; tb.classList.remove('on'); return; }
@@ -1513,8 +1513,22 @@ async function openReport(athletes, year) {
   const selIds = new Set(athletes.map(a => a.id));
   if (athletes.length > 1) {
     const box = view.querySelector('#ev-athsel');
-    box.innerHTML = `<span class="rv-glab">${t('선수')}:</span>` + athletes.map(a => `<label class="ev-chk"><input type="checkbox" checked data-id="${a.id}"> ${esc(a.full_name)}</label>`).join('');
-    box.querySelectorAll('input').forEach(c => c.onchange = () => { if (c.checked) selIds.add(+c.dataset.id); else selIds.delete(+c.dataset.id); render(); });
+    const gp = 'font:inherit;font-size:12px;border:1px solid #c9d2df;background:#fff;color:#1f4e79;border-radius:999px;padding:3px 11px;cursor:pointer;margin-right:5px';
+    const groupsPresent = [...new Set(athletes.map(a => a._group).filter(Boolean))];
+    const grpHtml = groupsPresent.length
+      ? `<span class="rv-glab">${t('그룹')}:</span><button class="ev-grp" data-grp="__all" style="${gp}">${t('전체')}</button>`
+        + groupsPresent.map(g => `<button class="ev-grp" data-grp="${esc(g)}" style="${gp}">${esc(t(g))}</button>`).join('')
+        + `<span style="display:inline-block;width:1px;height:16px;background:#d6deea;margin:0 8px;vertical-align:middle"></span>`
+      : '';
+    box.innerHTML = grpHtml + `<span class="rv-glab">${t('선수')}:</span>` + athletes.map(a => `<label class="ev-chk"><input type="checkbox" checked data-id="${a.id}"> ${esc(a.full_name)}</label>`).join('');
+    const applySel = () => box.querySelectorAll('input[data-id]').forEach(c => { c.checked = selIds.has(+c.dataset.id); });
+    box.querySelectorAll('input[data-id]').forEach(c => c.onchange = () => { if (c.checked) selIds.add(+c.dataset.id); else selIds.delete(+c.dataset.id); render(); });
+    box.querySelectorAll('.ev-grp').forEach(b => b.onclick = () => {
+      const g = b.dataset.grp;
+      selIds.clear();
+      athletes.forEach(a => { if (g === '__all' || a._group === g) selIds.add(a.id); });
+      applySel(); render();
+    });
   }
   async function render() {
     const doc = view.querySelector('#rv-doc'); doc.innerHTML = `<div class="muted" style="padding:30px;text-align:center">${t('계산 중…')}</div>`;
