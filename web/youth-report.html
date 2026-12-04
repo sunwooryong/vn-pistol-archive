@@ -171,8 +171,8 @@ var T={
   who:{ko:['선수 6명','2026 시즌','다낭 사격센터'],vi:['6 VĐV','Mùa giải 2026','TT bắn súng Đà Nẵng']},
   note:{ko:'경기 점수는 연맹 공식 기록(2026)이다. 선수 상태는 2026 상담·관찰에 따른 코치 의견이며 확정 판정이 아니다. ‘예측’은 훈련·경기 기록 분석 자동 계산값이다. 시니어부는 기준 점수가 높아 같은 점수라도 결선 확률이 낮게 나온다.',
         vi:'Điểm thi đấu là số liệu chính thức của Liên đoàn (2026). Trạng thái VĐV là ý kiến HLV dựa trên tư vấn·quan sát 2026, không phải phán định cuối cùng. “Dự báo” được tự tính từ dữ liệu tập luyện·thi đấu. Hạng senior có chuẩn điểm cao hơn nên cùng điểm vẫn có xác suất vào chung kết thấp hơn.'},
-  sumT:{ko:'올해 요약',vi:'Tổng quan năm'},
-  sumS:{ko:'6명 모두 10m 주 종목. 올해 합산 입상 실적이다.',vi:'Cả 6 VĐV chính nội dung 10m. Tổng huy chương năm nay.'},
+  sumT:{ko:'입상 요약',vi:'Tổng quan huy chương'},
+  sumS:{ko:'6명 모두 10m 주 종목. 개인 통산 입상 실적이다.',vi:'Cả 6 VĐV chính nội dung 10m. Tổng huy chương cá nhân sự nghiệp.'},
   gold:{ko:'금메달',vi:'HCV'},silver:{ko:'은메달',vi:'HCB'},bronze:{ko:'동메달',vi:'HCĐ'},total:{ko:'전체 입상',vi:'Tổng HC'},
   flag:{ko:'',vi:''}, // filled after compute
   evalT:{ko:'선수별 평가',vi:'Đánh giá từng VĐV'},
@@ -250,9 +250,9 @@ function compute(db){
     var vals=full.map(function(r){return r.qual_total;});
     var best=vals.length?Math.max.apply(null,vals):null;
     var cavg=vals.length?mean(vals):null;
-    // medals 2026 (individual)
+    // medals (individual, career — matches app cards)
     var g=0,s=0,b=0;
-    rs.forEach(function(x){if((x.match_date||'').indexOf('2026')!==0)return;if(x.medal==='gold')g++;else if(x.medal==='silver')s++;else if(x.medal==='bronze')b++;});
+    rs.forEach(function(x){if(x.medal==='gold')g++;else if(x.medal==='silver')s++;else if(x.medal==='bronze')b++;});
     sum.g+=g;sum.s+=s;sum.b+=b;
     var fins=rs.filter(function(x){var e=evmap[x.event_id]||{};return e.discipline==='air'&&x.final_score!=null&&(x.match_date||'').indexOf('2026')===0;}).length;
     // training
