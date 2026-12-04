@@ -129,6 +129,10 @@ async function renderHome() {
          <div class="bc-fresh" id="bc-fresh"></div>
        </div>
      </div>` +
+    (coach ? `<a class="home-report" href="youth-report.html" style="display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0c2d4e,#17446f);box-shadow:0 4px 14px rgba(8,30,55,.28)">
+       <span style="font-size:22px;line-height:1">📊</span>
+       <span style="flex:1;min-width:0;line-height:1.3"><b style="font-size:15px;font-weight:800">${I18N.lang === 'vi' ? 'Đánh giá VĐV súng ngắn trẻ' : '청소년 권총 평가 리포트'}</b><br><span style="font-size:11.5px;opacity:.85">${I18N.lang === 'vi' ? 'Thành tích · tập luyện · dự báo 2027 · in được' : '성적 · 훈련 · 2027 예측 · 인쇄 · 한/베'}</span></span>
+       <span style="font-size:20px;opacity:.9">›</span></a>` : '') +
     `<div id="home-news"></div>` +
     (coach ? `<div id="home-myath" class="block"></div>` : '') +
     `<div id="home-sched"><div class="muted">${t('불러오는 중…')}</div></div>`;
