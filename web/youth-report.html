@@ -36,6 +36,7 @@ p{margin:0}
 .top .eye{font-size:12px;opacity:.85}
 .top h1{font-size:clamp(20px,5vw,26px);margin:7px 0 8px;line-height:1.3}
 .top .who{font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:4px 16px}
+.pdate{font-size:11.5px;opacity:.85;margin-top:8px}
 
 .note{font-size:12.3px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:18px 0}
 .flag{background:color-mix(in srgb,var(--down) 10%,var(--card));border:1px solid color-mix(in srgb,var(--down) 35%,var(--line));border-radius:10px;padding:12px 14px;margin:16px 0;font-size:13px}
@@ -124,14 +125,26 @@ footer{padding:22px 0 40px;color:var(--faint);font-size:11.5px;border-top:1px so
 @media (max-width:620px){ .sumrow{grid-template-columns:repeat(2,1fr)} .qs{grid-template-columns:1fr 1fr} .bar2{grid-template-columns:92px 1fr 88px} }
 
 @media print{
-  .bar,.imp,.legend .nope{display:none!important}
-  .bar{position:static}
-  body{background:#fff;font-size:12px}
-  .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ath,.qbox{break-inside:avoid}
-  section{padding:14px 0}
-  .say .row .ed:empty{display:none}
-  .wrap{max-width:none}
+  @page{margin:11mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .bar,.imp{display:none!important}
+  body{background:#fff;font-size:11.5px;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  .top{margin:0 0 6px}
+  .top .wrap{padding:13px 15px}
+  .top h1{font-size:20px}
+  section{padding:11px 0;break-inside:avoid}
+  .h2{font-size:15px}
+  h2,.h2{break-after:avoid}
+  .ath{margin-top:9px;padding:12px;box-shadow:none;break-inside:avoid}
+  .qbox,.snum{break-inside:avoid}
+  .say .row:has(.ed:empty){display:none}
+  .chartbox{margin:4px 0 8px}
+  .chartbox svg{max-height:118px}
+  .note{margin:9px 0}
+  .pred{padding-top:9px}
+  footer{padding:10px 0}
+  .pdate{font-weight:700;opacity:1}
 }
 </style>
 </head>
@@ -147,6 +160,7 @@ footer{padding:22px 0 40px;color:var(--faint);font-size:11.5px;border-top:1px so
   <div class="eye" id="hEye"></div>
   <h1 id="hTitle"></h1>
   <div class="who" id="hWho"></div>
+  <div class="pdate" id="pdate"></div>
 </div></div>
 
 <div class="wrap">
@@ -195,9 +209,10 @@ var T={
         vi:['Thu hẹp chênh lệch tập–đấu — tập như thi đấu, mô phỏng thi đấu thường xuyên','Tập trung vào quá trình bắn hơn kết quả','Chuyển ngay sang phát tiếp sau lỗi','Quyết đoán bóp cò trong lúc rung tự nhiên','Hồi phục tự tin·thể lực riêng cho VĐV cần']},
   q:{ko:[['1~3월','기초',['격발 루틴 정립','겨울 체력','심리 회복 착수']],['4~6월','강화',['저점 축소','종목 결정','선발전 대비']],['7~9월','실전',['모의 경기','결선 연습','중간 점검']],['10~12월','결산',['목표 대회','달성도 평가','내년 준비']]],
       vi:[['Quý 1','Nền tảng',['Xây quy trình bóp cò','Thể lực mùa đông','Bắt đầu hồi phục tâm lý']],['Quý 2','Củng cố',['Giảm điểm thấp','Chọn nội dung','Chuẩn bị tuyển chọn']],['Quý 3','Thực chiến',['Thi đấu mô phỏng','Tập chung kết','Kiểm tra giữa kỳ']],['Quý 4','Tổng kết',['Giải mục tiêu','Đánh giá mục tiêu','Chuẩn bị năm sau']]]},
-  foot:{ko:'청소년 권총 국가대표 선수 평가 · 점수 출처: 베트남 사격연맹 공식 기록(2026) · 훈련 평균·예측은 아카이브 분석값 · 심리 평가는 코치 입력(이 기기 저장).',
-        vi:'Đánh giá VĐV súng ngắn trẻ QG · Nguồn điểm: Liên đoàn bắn súng VN (2026) · TB tập·dự báo từ phân tích lưu trữ · Đánh giá tâm lý do HLV nhập (lưu trên máy).'},
+  foot:{ko:'청소년 권총 국가대표 선수 평가 · 점수 출처: 베트남 사격연맹 공식 기록(2026) · 훈련 평균·예측은 아카이브 분석값',
+        vi:'Đánh giá VĐV súng ngắn trẻ QG · Nguồn điểm: Liên đoàn bắn súng VN (2026) · TB tập·dự báo từ phân tích lưu trữ'},
   dateChip:{ko:'데이터 기준',vi:'Dữ liệu'},
+  pdate:{ko:'작성·인쇄일',vi:'Ngày in'},
   impSum:{ko:'심리 평가 불러오기 / 저장 (이 기기에만 저장)',vi:'Nhập / lưu đánh giá tâm lý (chỉ lưu trên máy)'},
   impHelp:{ko:'코치가 받은 JSON을 아래에 붙여넣고 ‘불러오기’. 내용은 이 브라우저에만 저장되며 서버·공개 페이지에 올라가지 않습니다. 각 칸을 직접 수정할 수도 있습니다.',
            vi:'Dán JSON đã nhận vào ô dưới rồi “Nhập”. Nội dung chỉ lưu trên trình duyệt này, không gửi lên máy chủ. Có thể sửa trực tiếp từng ô.'},
@@ -368,6 +383,7 @@ function render(){
   document.getElementById('impBtn').textContent=tr('impBtn');
   document.getElementById('clrBtn').textContent=tr('clrBtn');
   if(DATA&&DATA.meta)document.getElementById('dateChip').textContent=tr('dateChip')+' '+DATA.meta.generated_at;
+  setPdate();
   if(!DATA){return;}
   var g=DATA.sum.g,s=DATA.sum.s,b=DATA.sum.b,tot=g+s+b;
   var flagKo='<b>훈련·대회 격차.</b> 6명 전원 실제 대회 점수가 훈련보다 7~12점 낮다. 2027년 핵심 과제는 이 격차를 줄이는 것이다.';
@@ -408,6 +424,14 @@ function render(){
   });
 }
 
+function setPdate(){
+  var d=new Date();
+  var s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var el=document.getElementById('pdate');
+  if(el)el.textContent=tr('pdate')+' '+s;
+  try{localStorage.setItem('youth-print-date',s);}catch(e){}
+}
+window.addEventListener('beforeprint',setPdate);
 function setLang(l){L=l;render();}
 function importPsy(){
   var box=document.getElementById('impBox'),msg=document.getElementById('impMsg');
