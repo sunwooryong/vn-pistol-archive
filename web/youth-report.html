@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청소년 권총 선수 평가 | Đánh giá VĐV súng ngắn trẻ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1b2430; --muted:#5f6b7a; --faint:#8b97a6;
+  --line:#e8ebf0; --soft:#f1f4f8;
+  --navy:#1f4e79; --navy-ink:#1f4e79;
+  --up:#2d8a5a; --down:#c35b4c; --gold:#9a7b2e;
+  font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;line-height:1.58;font-size:14px;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;font-weight:700}
+p{margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 0}
+.bar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar .ttl{font-weight:700;font-size:14px;margin-right:auto}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--card);color:var(--muted);padding:6px 12px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.datechip{font-size:11.5px;color:var(--faint)}
+
+.top{background:var(--navy);color:#fff}
+.top .wrap{padding:24px 18px}
+.top .eye{font-size:12px;opacity:.85}
+.top h1{font-size:clamp(20px,5vw,26px);margin:7px 0 8px;line-height:1.3}
+.top .who{font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:4px 16px}
+
+.note{font-size:12.3px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:18px 0}
+.flag{background:color-mix(in srgb,var(--down) 10%,var(--card));border:1px solid color-mix(in srgb,var(--down) 35%,var(--line));border-radius:10px;padding:12px 14px;margin:16px 0;font-size:13px}
+.flag b{color:var(--down)}
+
+section{padding:26px 0;border-top:1px solid var(--line)}
+.h2{font-size:17px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+
+.sumrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.snum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.snum b{display:block;font-size:24px;font-weight:700}
+.snum.g b{color:var(--gold)} .snum span{font-size:11.5px;color:var(--muted)}
+
+.ath{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;break-inside:avoid}
+.ah{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ah .no{font-size:13px;color:var(--faint);font-weight:700;width:18px}
+.ah h3{font-size:16.5px}
+.ah .info{color:var(--muted);font-size:12.5px;margin-left:2px}
+.meds{margin-left:auto;display:flex;gap:5px}
+.med{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px}
+.med.g{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.med.s{color:var(--muted);background:var(--soft)}
+.med.b{color:#a06a3c;background:color-mix(in srgb,#a06a3c 13%,transparent)}
+
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:8px 20px;margin:12px 0 2px;justify-content:start}
+.stat b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat.diff b{color:var(--down)}
+.stat span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+
+.tcap{font-size:11px;color:var(--faint);margin:6px 0 2px}
+.chartbox{margin:4px 0 10px}
+.chartbox svg{width:100%;height:auto;display:block}
+
+.say{display:grid;gap:6px;margin-top:2px}
+.say .row{display:flex;gap:9px;font-size:13.3px;align-items:baseline}
+.say .row .k{flex:none;width:72px;color:var(--faint);font-size:12px;font-weight:500}
+.say .row.up .k{color:var(--up)} .say .row.down .k{color:var(--down)} .say .row.dir .k{color:var(--navy-ink)}
+.say .row .ed{flex:1;min-width:0;outline:none;border-radius:4px}
+.say .row .ed:empty::before{content:attr(data-ph);color:var(--faint)}
+.say .row .ed:focus{background:color-mix(in srgb,var(--navy) 7%,transparent)}
+
+.pred{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.pred .pl{font-size:11px;color:var(--navy-ink);font-weight:700;margin-bottom:8px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.pc .pk{color:var(--faint);font-size:11px}
+.pc .pv{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.pc .pv small{font-weight:400;color:var(--muted);font-size:11.5px}
+
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar2{display:grid;grid-template-columns:120px 1fr 96px;align-items:center;gap:10px;font-size:13px}
+.bar2 .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar2 .track{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.bar2 .ft{position:absolute;top:0;left:0;height:100%;border-radius:8px}
+.bar2 .ft.tr{background:color-mix(in srgb,var(--faint) 45%,transparent)}
+.bar2 .ft.cp{background:var(--navy)}
+.bar2 .vv{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.bar2 .vv .d{color:var(--down);font-weight:700}
+.scalenote{font-size:11px;color:var(--faint);margin-top:9px}
+
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin:2px 0 6px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .ln{width:16px;height:0;border-top:2px solid var(--navy)}
+.legend .ln.d{border-top:2px dashed var(--gold)}
+.legend .ln.t{border-top:2px dotted var(--faint)}
+
+.pts{display:grid;gap:8px;margin-top:4px}
+.pt{display:flex;gap:9px;font-size:13.3px}
+.pt .d{width:7px;height:7px;border-radius:50%;background:var(--navy);margin-top:7px;flex:none}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;break-inside:avoid}
+.qbox h4{font-size:13px;margin-bottom:6px}
+.qbox .qd{font-size:10.5px;color:var(--faint);margin-bottom:7px}
+.qbox ul{margin:0;padding-left:15px;display:grid;gap:4px}
+.qbox li{font-size:12px}
+
+.imp{margin:16px 0;border:1px dashed var(--line);border-radius:10px;padding:12px}
+.imp summary{cursor:pointer;font-size:13px;font-weight:600}
+.imp textarea{width:100%;min-height:90px;margin-top:9px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);color:var(--ink)}
+.imp .r{display:flex;gap:8px;margin-top:8px;align-items:center}
+.imp .msg{font-size:12px;color:var(--up)}
+
+footer{padding:22px 0 40px;color:var(--faint);font-size:11.5px;border-top:1px solid var(--line)}
+.loading{padding:40px 0;text-align:center;color:var(--muted)}
+
+@media (max-width:620px){ .sumrow{grid-template-columns:repeat(2,1fr)} .qs{grid-template-columns:1fr 1fr} .bar2{grid-template-columns:92px 1fr 88px} }
+
+@media print{
+  .bar,.imp,.legend .nope{display:none!important}
+  .bar{position:static}
+  body{background:#fff;font-size:12px}
+  .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ath,.qbox{break-inside:avoid}
+  section{padding:14px 0}
+  .say .row .ed:empty{display:none}
+  .wrap{max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <span class="ttl" id="barTitle">청소년 권총 선수 평가</span>
+  <span class="datechip" id="dateChip"></span>
+  <div class="seg"><button id="lkKo" class="on" onclick="setLang('ko')">한국어</button><button id="lkVi" onclick="setLang('vi')">Tiếng Việt</button></div>
+  <button class="btn pri" onclick="window.print()" id="printBtn">인쇄</button>
+</div></div>
+
+<div class="top"><div class="wrap">
+  <div class="eye" id="hEye"></div>
+  <h1 id="hTitle"></h1>
+  <div class="who" id="hWho"></div>
+</div></div>
+
+<div class="wrap">
+  <details class="imp"><summary id="impSum">심리 평가 불러오기 / 저장 (이 기기에만 저장)</summary>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0" id="impHelp"></p>
+    <textarea id="impBox" placeholder='{"Ngô Đại Phát":{"ko":{"s":"...","w":"...","d":"..."},"vi":{...}}, ...}'></textarea>
+    <div class="r"><button class="btn" onclick="importPsy()" id="impBtn">불러오기</button><button class="btn" onclick="clearPsy()" id="clrBtn">지우기</button><span class="msg" id="impMsg"></span></div>
+  </details>
+
+  <div id="content"><div class="loading">불러오는 중… / Đang tải…</div></div>
+</div>
+
+<script src="predict.js?v=118"></script>
+<script>
+/* ===== bilingual labels ===== */
+var L='ko';
+var T={
+  barTitle:{ko:'청소년 권총 선수 평가',vi:'Đánh giá VĐV súng ngắn trẻ'},
+  print:{ko:'인쇄',vi:'In'},
+  hEye:{ko:'2026 평가 · 2027 훈련 방향',vi:'Đánh giá 2026 · Định hướng 2027'},
+  hTitle:{ko:'청소년 권총 국가대표 선수 평가',vi:'Đánh giá VĐV đội tuyển súng ngắn trẻ QG'},
+  who:{ko:['선수 6명','2026 시즌','다낭 사격센터'],vi:['6 VĐV','Mùa giải 2026','TT bắn súng Đà Nẵng']},
+  note:{ko:'경기 점수는 연맹 공식 기록(2026)이다. 선수 상태는 2026 상담·관찰에 따른 코치 의견이며 확정 판정이 아니다. ‘예측’은 훈련·경기 기록 분석 자동 계산값이다. 시니어부는 기준 점수가 높아 같은 점수라도 결선 확률이 낮게 나온다.',
+        vi:'Điểm thi đấu là số liệu chính thức của Liên đoàn (2026). Trạng thái VĐV là ý kiến HLV dựa trên tư vấn·quan sát 2026, không phải phán định cuối cùng. “Dự báo” được tự tính từ dữ liệu tập luyện·thi đấu. Hạng senior có chuẩn điểm cao hơn nên cùng điểm vẫn có xác suất vào chung kết thấp hơn.'},
+  sumT:{ko:'올해 요약',vi:'Tổng quan năm'},
+  sumS:{ko:'6명 모두 10m 주 종목. 올해 합산 입상 실적이다.',vi:'Cả 6 VĐV chính nội dung 10m. Tổng huy chương năm nay.'},
+  gold:{ko:'금메달',vi:'HCV'},silver:{ko:'은메달',vi:'HCB'},bronze:{ko:'동메달',vi:'HCĐ'},total:{ko:'전체 입상',vi:'Tổng HC'},
+  flag:{ko:'',vi:''}, // filled after compute
+  evalT:{ko:'선수별 평가',vi:'Đánh giá từng VĐV'},
+  evalS:{ko:'숫자 → 그래프 → 코치 의견 → 아카이브 예측 순서.',vi:'Số liệu → biểu đồ → ý kiến HLV → dự báo.'},
+  lgA:{ko:'대회 점수',vi:'Điểm thi đấu'},lgT:{ko:'훈련 평균',vi:'TB tập luyện'},lgP:{ko:'2027 예상',vi:'Dự kiến 2027'},
+  best:{ko:'최고',vi:'Cao nhất'},cavg:{ko:'대회 평균',vi:'TB thi đấu'},tavg:{ko:'훈련 평균',vi:'TB tập luyện'},diff:{ko:'대회−훈련',vi:'Thi−Tập'},
+  finals:{ko:'결선',vi:'Chung kết'},times:{ko:'회',vi:'lần'},trainN:{ko:'훈련',vi:'Tập'},sess:{ko:'회',vi:'buổi'},
+  rStr:{ko:'강점',vi:'Điểm mạnh'},rWeak:{ko:'과제',vi:'Vấn đề'},rDir:{ko:'방향',vi:'Định hướng'},
+  phS:{ko:'강점 입력…',vi:'Nhập điểm mạnh…'},phW:{ko:'과제 입력…',vi:'Nhập vấn đề…'},phD:{ko:'방향 입력…',vi:'Nhập định hướng…'},
+  predL:{ko:'예측 · 아카이브',vi:'Dự báo · Lưu trữ'},
+  pQ:{ko:'2027 예상 본선',vi:'Vòng loại dự kiến 2027'},pR:{ko:'예상 등위',vi:'Thứ hạng dự kiến'},
+  pF:{ko:'결선 진출',vi:'Vào chung kết'},pS:{ko:'약한 구간',vi:'Loạt bắn yếu'},
+  jr:{ko:'주니어',vi:'Trẻ'},sr:{ko:'시니어',vi:'Senior'},rank:{ko:'위',vi:''},serN:{ko:'번째 시리즈',vi:'loạt'},
+  cmpT:{ko:'훈련 vs 대회 — 10m 평균',vi:'Tập luyện vs Thi đấu — TB 10m'},
+  cmpS:{ko:'회색 = 훈련 평균, 남색 = 대회 평균. 두 막대의 차이가 ‘대회 격차’다.',vi:'Xám = TB tập, Xanh = TB thi đấu. Khoảng cách hai cột là “chênh lệch thi đấu”.'},
+  cmpN:{ko:'눈금 540~570점 확대. 숫자는 훈련 / 대회 (차이).',vi:'Phóng to 540~570. Số: tập / thi đấu (chênh).'},
+  planT:{ko:'2027 훈련 방향',vi:'Định hướng huấn luyện 2027'},
+  planS:{ko:'공통 과제를 모은 중점 항목. 첫째가 ‘훈련·대회 격차 줄이기’.',vi:'Các mục trọng tâm chung. Đầu tiên là “thu hẹp chênh lệch tập–đấu”.'},
+  plan:{ko:['훈련·대회 격차 줄이기 — 대회처럼 쏘는 연습, 모의 경기 상시화','결과보다 사격 과정에 집중','실수 후 즉시 전환, 다음 발로','자연스러운 흔들림 속 격발 결단','필요 선수 자신감 회복·체력 별도 관리'],
+        vi:['Thu hẹp chênh lệch tập–đấu — tập như thi đấu, mô phỏng thi đấu thường xuyên','Tập trung vào quá trình bắn hơn kết quả','Chuyển ngay sang phát tiếp sau lỗi','Quyết đoán bóp cò trong lúc rung tự nhiên','Hồi phục tự tin·thể lực riêng cho VĐV cần']},
+  q:{ko:[['1~3월','기초',['격발 루틴 정립','겨울 체력','심리 회복 착수']],['4~6월','강화',['저점 축소','종목 결정','선발전 대비']],['7~9월','실전',['모의 경기','결선 연습','중간 점검']],['10~12월','결산',['목표 대회','달성도 평가','내년 준비']]],
+      vi:[['Quý 1','Nền tảng',['Xây quy trình bóp cò','Thể lực mùa đông','Bắt đầu hồi phục tâm lý']],['Quý 2','Củng cố',['Giảm điểm thấp','Chọn nội dung','Chuẩn bị tuyển chọn']],['Quý 3','Thực chiến',['Thi đấu mô phỏng','Tập chung kết','Kiểm tra giữa kỳ']],['Quý 4','Tổng kết',['Giải mục tiêu','Đánh giá mục tiêu','Chuẩn bị năm sau']]]},
+  foot:{ko:'청소년 권총 국가대표 선수 평가 · 점수 출처: 베트남 사격연맹 공식 기록(2026) · 훈련 평균·예측은 아카이브 분석값 · 심리 평가는 코치 입력(이 기기 저장).',
+        vi:'Đánh giá VĐV súng ngắn trẻ QG · Nguồn điểm: Liên đoàn bắn súng VN (2026) · TB tập·dự báo từ phân tích lưu trữ · Đánh giá tâm lý do HLV nhập (lưu trên máy).'},
+  dateChip:{ko:'데이터 기준',vi:'Dữ liệu'},
+  impSum:{ko:'심리 평가 불러오기 / 저장 (이 기기에만 저장)',vi:'Nhập / lưu đánh giá tâm lý (chỉ lưu trên máy)'},
+  impHelp:{ko:'코치가 받은 JSON을 아래에 붙여넣고 ‘불러오기’. 내용은 이 브라우저에만 저장되며 서버·공개 페이지에 올라가지 않습니다. 각 칸을 직접 수정할 수도 있습니다.',
+           vi:'Dán JSON đã nhận vào ô dưới rồi “Nhập”. Nội dung chỉ lưu trên trình duyệt này, không gửi lên máy chủ. Có thể sửa trực tiếp từng ô.'},
+  impBtn:{ko:'불러오기',vi:'Nhập'},clrBtn:{ko:'지우기',vi:'Xóa'},
+  impOk:{ko:'저장됨',vi:'Đã lưu'},impErr:{ko:'형식 오류',vi:'Sai định dạng'}
+};
+
+/* athlete config (static, non-sensitive) */
+var ATH=[
+  {name:'Ngô Đại Phát',birth:2008,disc:'10m',prov:{ko:'닥락',vi:'Đắk Lắk'}},
+  {name:'Nguyễn Linh Chi',birth:2007,disc:'10m',prov:{ko:'군',vi:'Quân đội'}},
+  {name:'Nguyễn Quốc Khôi Nguyên',birth:2007,disc:'10m·50m',prov:{ko:'군',vi:'Quân đội'}},
+  {name:'Nguyễn Thanh An Lộc',birth:2009,disc:'10m',prov:{ko:'다낭',vi:'Đà Nẵng'}},
+  {name:'Phạm Hoàng Gia Hưng',birth:2010,disc:'10m',prov:{ko:'꽝닌',vi:'Quảng Ninh'}},
+  {name:'Phan Nguyễn Ngọc Ánh',birth:2010,disc:'10m',prov:{ko:'동나이',vi:'Đồng Nai'}}
+];
+
+var PSY={}; // {name:{ko:{s,w,d},vi:{...}}}  — loaded from localStorage only
+var KEY='youth-psy-v1';
+try{PSY=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){PSY={};}
+
+var DATA=null; // computed per athlete
+
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/\s+/g,' ').trim();}
+function mean(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null;}
+function round(x){return Math.round(x);}
+
+async function loadAll(){
+  var base='./build/';
+  if(location.pathname.indexOf('/web/')>=0)base='../build/';
+  var files=['athletes','results','events','series','training','meta'];
+  var j=await Promise.all(files.map(function(f){return fetch(base+f+'.json',{cache:'no-store'}).then(function(r){return r.json()});}));
+  return {athletes:j[0],results:j[1],events:j[2],series:j[3],training:j[4],meta:j[5]};
+}
+
+function compute(db){
+  var evmap={}; db.events.forEach(function(e){evmap[e.id]=e;});
+  var serby={}; db.series.forEach(function(s){(serby[s.result_id]=serby[s.result_id]||[]).push({score:s.score,series_no:s.series_no});});
+  var trainBy={}; Object.keys(db.training.athletes).forEach(function(k){var a=db.training.athletes[k];trainBy[norm(a.name)]=a.sessions;});
+  var out=[]; var sum={g:0,s:0,b:0};
+  ATH.forEach(function(cfg,idx){
+    var a=db.athletes.find(function(x){return x.full_name===cfg.name;});
+    if(!a){out.push({cfg:cfg,missing:true});return;}
+    var rs=db.results.filter(function(x){return x.athlete_id===a.id;});
+    // career objects for engine
+    var career=rs.map(function(x){var e=evmap[x.event_id]||{};return{qual_total:x.qual_total,placement:x.placement,match_date:x.match_date,final_score:x.final_score,discipline:e.discipline,event:{discipline:e.discipline,team_type:e.team_type},series:(serby[x.id]||[])};});
+    // 10m full-course 2026
+    var full=career.filter(function(r){return r.discipline==='air'&&r.qual_total!=null&&r.qual_total>=450&&(r.match_date||'').indexOf('2026')===0;}).sort(function(p,q){return (p.match_date||'').localeCompare(q.match_date||'');});
+    var seq=full.map(function(r){return {mo:+(r.match_date||'0000-00').slice(5,7),v:r.qual_total};});
+    var vals=full.map(function(r){return r.qual_total;});
+    var best=vals.length?Math.max.apply(null,vals):null;
+    var cavg=vals.length?mean(vals):null;
+    // medals 2026 (individual)
+    var g=0,s=0,b=0;
+    rs.forEach(function(x){if((x.match_date||'').indexOf('2026')!==0)return;if(x.medal==='gold')g++;else if(x.medal==='silver')s++;else if(x.medal==='bronze')b++;});
+    sum.g+=g;sum.s+=s;sum.b+=b;
+    var fins=rs.filter(function(x){var e=evmap[x.event_id]||{};return e.discipline==='air'&&x.final_score!=null&&(x.match_date||'').indexOf('2026')===0;}).length;
+    // training
+    var tr=trainBy[norm(cfg.name)]||[];
+    var tr26=tr.filter(function(z){return z.dk==='air'&&z.shots===60&&z.total&&(z.date||'').indexOf('2026')===0;});
+    var prac=tr26.filter(function(z){return !z.is_match;}).map(function(z){return z.total;});
+    var tavg=prac.length?mean(prac):null;
+    var gap=(cavg!=null&&tavg!=null)?round(cavg)-round(tavg):null;
+    // secondary disc best (e.g., 50m)
+    var sec=null;
+    ['pistol_50','sport'].forEach(function(dk){var sv=career.filter(function(r){return r.discipline===dk&&r.qual_total&&r.qual_total>=300&&(r.match_date||'').indexOf('2026')===0;}).map(function(r){return r.qual_total;});if(sv.length&&!sec)sec={dk:dk,best:Math.max.apply(null,sv)};});
+    // forecast
+    var R=null; try{R=window.Predict.forecast('air',tr,career,{});}catch(e){R=null;}
+    var proj=R&&R.nextComp&&R.nextComp.qual!=null?round(R.nextComp.qual):null;
+    var pq=R&&R.nextComp?round(R.nextComp.qual)+' ('+round(R.nextComp.lo)+'~'+round(R.nextComp.hi)+')':'—';
+    var jr=R&&R.estJr?R.estJr:null, sr=R&&R.estSr?R.estSr:null;
+    out.push({cfg:cfg,a:a,best:best,cavg:cavg!=null?round(cavg):null,tavg:tavg!=null?round(tavg):null,gap:gap,
+      med:{g:g,s:s,b:b},fins:fins,trainN:tr26.length,sec:sec,seq:seq,proj:proj,trainLine:tavg,
+      pq:pq,jr:jr,sr:sr,seriesFix:R&&R.seriesFix?R.seriesFix.pos:null});
+  });
+  return {rows:out,sum:sum,meta:db.meta};
+}
+
+/* ===== rendering ===== */
+function tr(k){var o=T[k];return o?(o[L]!=null?o[L]:o.ko):k;}
+function monthLab(m){return L==='ko'?(m+'월'):('Th'+m);}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+function medHtml(m){var h='';if(m.g)h+='<span class="med g">'+(L==='ko'?'금 ':'V ')+m.g+'</span>';if(m.s)h+='<span class="med s">'+(L==='ko'?'은 ':'B ')+m.s+'</span>';if(m.b)h+='<span class="med b">'+(L==='ko'?'동 ':'Đ ')+m.b+'</span>';return h;}
+
+function chartSVG(r){
+  var v=r.seq.map(function(p){return p.v;});
+  if(v.length<2)return '';
+  var xs=r.seq.map(function(p){return monthLab(p.mo);});
+  var proj=r.proj, hasP=proj!=null, train=r.trainLine, hasT=train!=null;
+  var all=v.concat(hasP?[proj]:[],hasT?[train]:[]);
+  var W=320,H=134,Lp=12,Rp=14,Tp=24,B=22;
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
+  var pad=Math.max(3,(mx-mn)*0.20),lo=mn-pad,hi=mx+pad;
+  var N=v.length+(hasP?1:0);
+  function X(i){return Lp+(W-Lp-Rp)*i/(N-1);}
+  function Y(val){return Tp+(H-Tp-B)*(1-(val-lo)/(hi-lo));}
+  var cs=getComputedStyle(document.body);
+  var navy=cs.getPropertyValue('--navy').trim(),gold=cs.getPropertyValue('--gold').trim(),faint=cs.getPropertyValue('--faint').trim(),card=cs.getPropertyValue('--card').trim(),ink=cs.getPropertyValue('--ink').trim();
+  var p=[];
+  p.push('<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:'+ink+'">');
+  p.push('<line x1="'+Lp+'" y1="'+(H-B)+'" x2="'+(W-Rp)+'" y2="'+(H-B)+'" stroke="'+faint+'" stroke-width="0.6" opacity="0.4"/>');
+  if(hasT){p.push('<line x1="'+Lp+'" y1="'+Y(train).toFixed(1)+'" x2="'+(W-Rp)+'" y2="'+Y(train).toFixed(1)+'" stroke="'+faint+'" stroke-width="1" stroke-dasharray="2 2" opacity="0.85"/>');
+    p.push('<text x="'+(W-Rp)+'" y="'+(Y(train)-4).toFixed(1)+'" text-anchor="end" font-size="9" fill="'+faint+'">'+tr('trainN')+' '+round(train)+'</text>');}
+  var area='M'+X(0)+' '+(H-B);v.forEach(function(val,i){area+=' L'+X(i).toFixed(1)+' '+Y(val).toFixed(1);});area+=' L'+X(v.length-1)+' '+(H-B)+' Z';
+  p.push('<path d="'+area+'" fill="'+navy+'" opacity="0.10"/>');
+  var ld=v.map(function(val,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1);}).join(' ');
+  p.push('<path d="'+ld+'" fill="none" stroke="'+navy+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+  if(hasP){var pi=v.length;
+    p.push('<path d="M'+X(pi-1).toFixed(1)+' '+Y(v[pi-1]).toFixed(1)+' L'+X(pi).toFixed(1)+' '+Y(proj).toFixed(1)+'" fill="none" stroke="'+gold+'" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>');
+    p.push('<circle cx="'+X(pi).toFixed(1)+'" cy="'+Y(proj).toFixed(1)+'" r="3.6" fill="'+card+'" stroke="'+gold+'" stroke-width="2"/>');
+    p.push('<text x="'+X(pi).toFixed(1)+'" y="'+(Y(proj)-7).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+gold+'" font-weight="700">'+proj+'</text>');
+    p.push('<text x="'+X(pi).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="9.5" fill="'+gold+'" font-weight="700">2027</text>');}
+  v.forEach(function(val,i){
+    p.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(val).toFixed(1)+'" r="2.6" fill="'+navy+'"/>');
+    p.push('<text x="'+X(i).toFixed(1)+'" y="'+(Y(val)-7).toFixed(1)+'" text-anchor="middle" font-size="11" fill="currentColor" font-weight="500">'+val+'</text>');
+    p.push('<text x="'+X(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="9.5" fill="'+faint+'">'+esc(xs[i])+'</text>');
+  });
+  p.push('</svg>');
+  return p.join('');
+}
+
+function psyVal(name,field){var o=PSY[name]&&PSY[name][L];return o&&o[field]?o[field]:'';}
+
+function athHtml(r,i){
+  if(r.missing)return '<div class="ath"><div class="ah"><span class="no">'+(i+1)+'</span><h3>'+esc(r.cfg.name)+'</h3></div><p class="sub">— no data —</p></div>';
+  var birth=L==='ko'?(r.cfg.birth+'년생'):('sinh '+r.cfg.birth);
+  var info=r.cfg.disc+' · '+birth+' · '+r.cfg.prov[L];
+  var jrR=r.jr?(r.jr.placement.expLo+'~'+r.jr.placement.expHi+tr('rank')):'—';
+  var srR=r.sr?(r.sr.placement.expLo+'~'+r.sr.placement.expHi+tr('rank')):'—';
+  var jrF=r.jr?r.jr.finals.prob+'%':'—', srF=r.sr?r.sr.finals.prob+'%':'—';
+  var secTxt=r.sec?(' · '+(r.sec.dk==='pistol_50'?'50m':'25m')+' '+r.sec.best):'';
+  var tcap=tr('trainN')+' '+r.trainN+tr('sess')+' · '+tr('finals')+' '+r.fins+tr('times')+secTxt;
+  var h='';
+  h+='<div class="ath"><div class="ah"><span class="no">'+(i+1)+'</span><h3>'+esc(r.cfg.name)+'</h3><span class="info">'+esc(info)+'</span><span class="meds">'+medHtml(r.med)+'</span></div>';
+  h+='<div class="stats">'
+    +'<div class="stat"><b>'+(r.best||'—')+'</b><span>'+tr('best')+'</span></div>'
+    +'<div class="stat"><b>'+(r.cavg||'—')+'</b><span>'+tr('cavg')+'</span></div>'
+    +'<div class="stat"><b>'+(r.tavg||'—')+'</b><span>'+tr('tavg')+'</span></div>'
+    +'<div class="stat diff"><b>'+(r.gap!=null?(r.gap>0?'+':'')+r.gap:'—')+'</b><span>'+tr('diff')+'</span></div></div>';
+  h+='<div class="tcap">'+esc(tcap)+'</div>';
+  h+='<div class="chartbox">'+chartSVG(r)+'</div>';
+  h+='<div class="say">'
+    +'<div class="row up"><span class="k">'+tr('rStr')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="s" data-ph="'+tr('phS')+'">'+esc(psyVal(r.cfg.name,'s'))+'</span></div>'
+    +'<div class="row down"><span class="k">'+tr('rWeak')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="w" data-ph="'+tr('phW')+'">'+esc(psyVal(r.cfg.name,'w'))+'</span></div>'
+    +'<div class="row dir"><span class="k">'+tr('rDir')+'</span><span class="ed" contenteditable data-n="'+esc(r.cfg.name)+'" data-f="d" data-ph="'+tr('phD')+'">'+esc(psyVal(r.cfg.name,'d'))+'</span></div></div>';
+  h+='<div class="pred"><div class="pl">'+tr('predL')+'</div><div class="pgrid">'
+    +'<div class="pc"><div class="pk">'+tr('pQ')+'</div><div class="pv">'+r.pq+'</div></div>'
+    +'<div class="pc"><div class="pk">'+tr('pR')+'</div><div class="pv">'+tr('jr')+' '+jrR+' <small>· '+tr('sr')+' '+srR+'</small></div></div>'
+    +'<div class="pc"><div class="pk">'+tr('pF')+'</div><div class="pv">'+tr('jr')+' '+jrF+' <small>· '+tr('sr')+' '+srF+'</small></div></div>'
+    +'<div class="pc"><div class="pk">'+tr('pS')+'</div><div class="pv">'+(r.seriesFix?r.seriesFix+(L==='ko'?'번째 시리즈':' (loạt)'):'—')+'</div></div>'
+    +'</div></div>';
+  h+='</div>';
+  return h;
+}
+
+function render(){
+  document.documentElement.lang=L;
+  document.getElementById('lkKo').className=L==='ko'?'on':'';
+  document.getElementById('lkVi').className=L==='vi'?'on':'';
+  document.getElementById('barTitle').textContent=tr('barTitle');
+  document.getElementById('printBtn').textContent=tr('print');
+  document.getElementById('hEye').textContent=tr('hEye');
+  document.getElementById('hTitle').textContent=tr('hTitle');
+  document.getElementById('hWho').innerHTML=tr('who').map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
+  document.getElementById('impSum').textContent=tr('impSum');
+  document.getElementById('impHelp').textContent=tr('impHelp');
+  document.getElementById('impBtn').textContent=tr('impBtn');
+  document.getElementById('clrBtn').textContent=tr('clrBtn');
+  if(DATA&&DATA.meta)document.getElementById('dateChip').textContent=tr('dateChip')+' '+DATA.meta.generated_at;
+  if(!DATA){return;}
+  var g=DATA.sum.g,s=DATA.sum.s,b=DATA.sum.b,tot=g+s+b;
+  var flagKo='<b>훈련·대회 격차.</b> 6명 전원 실제 대회 점수가 훈련보다 7~12점 낮다. 2027년 핵심 과제는 이 격차를 줄이는 것이다.';
+  var flagVi='<b>Chênh lệch tập–đấu.</b> Cả 6 VĐV có điểm thi đấu thấp hơn tập luyện 7~12 điểm. Nhiệm vụ cốt lõi 2027 là thu hẹp chênh lệch này.';
+  var c='';
+  c+='<p class="note">'+tr('note')+'</p>';
+  c+='<section style="border-top:0"><h2 class="h2">'+tr('sumT')+'</h2><p class="sub">'+tr('sumS')+'</p>';
+  c+='<div class="sumrow"><div class="snum g"><b>'+g+'</b><span>'+tr('gold')+'</span></div><div class="snum g"><b>'+s+'</b><span>'+tr('silver')+'</span></div><div class="snum g"><b>'+b+'</b><span>'+tr('bronze')+'</span></div><div class="snum"><b>'+tot+'</b><span>'+tr('total')+'</span></div></div>';
+  c+='<div class="flag">'+(L==='ko'?flagKo:flagVi)+'</div></section>';
+  c+='<section><h2 class="h2">'+tr('evalT')+'</h2><p class="sub">'+tr('evalS')+'</p>';
+  c+='<div class="legend"><span><i class="ln"></i>'+tr('lgA')+'</span><span><i class="ln t"></i>'+tr('lgT')+'</span><span><i class="ln d"></i>'+tr('lgP')+'</span></div>';
+  DATA.rows.forEach(function(r,i){c+=athHtml(r,i);});
+  c+='</section>';
+  // compare
+  c+='<section><h2 class="h2">'+tr('cmpT')+'</h2><p class="sub">'+tr('cmpS')+'</p><div class="bars">';
+  DATA.rows.forEach(function(r){
+    if(r.missing||r.tavg==null||r.cavg==null)return;
+    var lo=540,hi=570;function pct(x){return Math.max(3,Math.min(100,(x-lo)/(hi-lo)*100));}
+    var nm=r.cfg.name.split(' ').slice(-2).join(' ');
+    c+='<div class="bar2"><span class="nm">'+esc(nm)+'</span><span class="track"><span class="ft tr" style="width:'+pct(r.tavg).toFixed(0)+'%"></span><span class="ft cp" style="width:'+pct(r.cavg).toFixed(0)+'%"></span></span><span class="vv tnum">'+r.tavg+' / '+r.cavg+' <span class="d">('+r.gap+')</span></span></div>';
+  });
+  c+='</div><p class="scalenote">'+tr('cmpN')+'</p></section>';
+  // plan
+  c+='<section><h2 class="h2">'+tr('planT')+'</h2><p class="sub">'+tr('planS')+'</p><div class="pts">';
+  tr('plan').forEach(function(p){c+='<div class="pt"><span class="d"></span><span>'+esc(p)+'</span></div>';});
+  c+='</div><div class="qs">';
+  tr('q').forEach(function(q){c+='<div class="qbox"><div class="qd">'+esc(q[0])+'</div><h4>'+esc(q[1])+'</h4><ul>'+q[2].map(function(li){return '<li>'+esc(li)+'</li>';}).join('')+'</ul></div>';});
+  c+='</div></section>';
+  c+='<footer>'+tr('foot')+'</footer>';
+  document.getElementById('content').innerHTML=c;
+  // bind editable psych save
+  document.querySelectorAll('.ed[contenteditable]').forEach(function(el){
+    el.addEventListener('blur',function(){
+      var n=el.getAttribute('data-n'),f=el.getAttribute('data-f');
+      PSY[n]=PSY[n]||{};PSY[n][L]=PSY[n][L]||{};PSY[n][L][f]=el.textContent.trim();
+      try{localStorage.setItem(KEY,JSON.stringify(PSY));}catch(e){}
+    });
+  });
+}
+
+function setLang(l){L=l;render();}
+function importPsy(){
+  var box=document.getElementById('impBox'),msg=document.getElementById('impMsg');
+  try{var o=JSON.parse(box.value);PSY=o;localStorage.setItem(KEY,JSON.stringify(PSY));msg.style.color='var(--up)';msg.textContent=tr('impOk');render();}
+  catch(e){msg.style.color='var(--down)';msg.textContent=tr('impErr');}
+}
+function clearPsy(){PSY={};try{localStorage.removeItem(KEY);}catch(e){}document.getElementById('impMsg').textContent='';render();}
+
+(async function(){
+  try{
+    var db=await loadAll();
+    DATA=compute(db);
+  }catch(e){
+    document.getElementById('content').innerHTML='<div class="loading">데이터 로드 실패 / Lỗi tải dữ liệu<br><small>'+esc(e.message)+'</small></div>';
+    return;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
