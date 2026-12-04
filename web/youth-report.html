@@ -435,8 +435,18 @@ window.addEventListener('beforeprint',setPdate);
 function setLang(l){L=l;render();}
 function importPsy(){
   var box=document.getElementById('impBox'),msg=document.getElementById('impMsg');
-  try{var o=JSON.parse(box.value);PSY=o;localStorage.setItem(KEY,JSON.stringify(PSY));msg.style.color='var(--up)';msg.textContent=tr('impOk');render();}
-  catch(e){msg.style.color='var(--down)';msg.textContent=tr('impErr');}
+  var txt=(box.value||'').trim();
+  if(!txt){msg.style.color='var(--down)';msg.textContent=(L==='ko'?'JSON을 먼저 붙여넣으세요':'Hãy dán JSON trước');return;}
+  // 스마트 따옴표·특수문자 보정
+  txt=txt.replace(/[“”„‟«»]/g,'"').replace(/[‘’‚‛]/g,"'").replace(/ /g,' ');
+  try{
+    var o=JSON.parse(txt);
+    PSY=o;localStorage.setItem(KEY,JSON.stringify(PSY));
+    msg.style.color='var(--up)';msg.textContent=tr('impOk')+' ✓';
+    box.value='';render();
+  }catch(e){
+    msg.style.color='var(--down)';msg.textContent=tr('impErr')+': '+e.message;
+  }
 }
 function clearPsy(){PSY={};try{localStorage.removeItem(KEY);}catch(e){}document.getElementById('impMsg').textContent='';render();}
 
