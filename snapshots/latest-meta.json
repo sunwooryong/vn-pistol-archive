@@ -1,16 +1,16 @@
 {
   "source": "https://docs.google.com/spreadsheets/d/1uO4XpSWIFw1AfOwNuOfrUss917HkcNJE2Q4oP2Or4XY/export?format=csv&gid=607365874",
-  "generated_from_rows": 25359,
-  "loaded_results": 14130,
-  "dropped_vie": 208,
+  "generated_from_rows": 21410,
+  "loaded_results": 12319,
+  "dropped_vie": 177,
   "min_year": 2000,
-  "generated_at": "2026-12-17",
-  "generated_at_full": "2026-12-17T22:49:13.654Z",
+  "generated_at": "2026-12-18",
+  "generated_at_full": "2026-12-18T22:49:49.896Z",
   "counts": {
-    "competitions": 65,
-    "events": 637,
-    "athletes": 3097,
-    "results": 14130,
-    "series": 74261
+    "competitions": 63,
+    "events": 611,
+    "athletes": 2663,
+    "results": 12319,
+    "series": 64173
   }
 }
