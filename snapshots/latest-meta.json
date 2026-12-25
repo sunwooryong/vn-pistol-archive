@@ -1,11 +1,11 @@
 {
   "source": "https://docs.google.com/spreadsheets/d/1uO4XpSWIFw1AfOwNuOfrUss917HkcNJE2Q4oP2Or4XY/export?format=csv&gid=607365874",
-  "generated_from_rows": 20567,
+  "generated_from_rows": 21491,
   "loaded_results": 12319,
   "dropped_vie": 177,
   "min_year": 2000,
-  "generated_at": "2026-12-24",
-  "generated_at_full": "2026-12-24T23:28:24.997Z",
+  "generated_at": "2026-12-25",
+  "generated_at_full": "2026-12-25T23:26:31.391Z",
   "counts": {
     "competitions": 63,
     "events": 611,
